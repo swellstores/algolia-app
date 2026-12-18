@@ -130,7 +130,7 @@ export default function ProductSync() {
         <div className="setting">
           <div className="setting-text">
             <label htmlFor="page-size">Page size</label>
-            <span>Products per request. Larger pages need fewer requests.</span>
+            <span>Products per request</span>
           </div>
           <select id="page-size" value={pageSize} disabled={running} onChange={(event) => setPageSize(Number(event.target.value))}>
             {PAGE_SIZES.map((size) => <option key={size} value={size}>{size} products</option>)}

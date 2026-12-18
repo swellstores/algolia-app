@@ -1,7 +1,6 @@
 {
   "$schema": "https://json.swell.store/setting.json",
   "label": "Algolia",
-  "description": "Copy the Application ID and Admin API Key from Algolia → Settings → API Keys.",
   "actions": [
     {
       "id": "test_connection",
@@ -16,21 +15,20 @@
       "id": "api_application_id",
       "label": "Application ID",
       "type": "short_text",
-      "description": "Found in Algolia → Settings → API Keys",
+      "description": "Algolia → Settings → API Keys",
       "required": true
     },
     {
       "id": "api_admin_key",
       "label": "Admin API Key",
       "type": "secret",
-      "description": "Found in Algolia → Settings → API Keys. Used server-side only to write to your index.",
+      "description": "Algolia → Settings → API Keys. Used only on the server, to write to your index.",
       "required": true
     },
     {
       "id": "index_name",
       "label": "Index Name",
       "type": "short_text",
-      "description": "Algolia index that receives product records",
       "default": "products"
     },
     {
@@ -38,7 +36,6 @@
       "label": "Sync product changes",
       "type": "boolean",
       "ui": "toggle",
-      "description": "Send product create, update and delete events to Algolia",
       "default": true
     }
   ]

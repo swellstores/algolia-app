@@ -19,7 +19,7 @@ export default function App() {
       <span className="page-icon"><AlgoliaMark /></span>
       <div>
         <h1>Algolia product sync</h1>
-        <p>Push active products to your Algolia index page by page: all of them, or only those created on or after a date you choose. Keep this page open until the sync completes.</p>
+        <p>Keep this page open until the sync completes.</p>
       </div>
     </header>
     <ProductSync />
