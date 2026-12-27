@@ -57,7 +57,8 @@ async function syncPage(entity: string | undefined, page: number, { since, limit
   const text = await response.text();
   let result: Partial<SyncPage> & { error?: string; details?: unknown } = {};
   try { result = JSON.parse(text); } catch { /* not JSON */ }
-  if (!response.ok) {
+  // the Worker's own answer always has the page
+  if (!response.ok || !result.page) {
     throw new SyncError(
       result.error || `Sync failed with status ${response.status}`,
       result.details ?? { entity, page, status: response.status, response: text.slice(0, 2000) },
@@ -209,7 +210,7 @@ function KindSync({ entity, label, hint, app, isNext, options, canStart, status,
     running: ['', 'accent'],
     stopped: ['Resume', 'stopped'],
     failed: [canResume ? 'Resume' : 'Try again', 'danger'],
-    complete: ['Sync again', recordErrors.length ? 'warning' : progress.total ? 'success' : ''],
+    complete: ['Sync again', recordErrors.length ? 'warning' : progress.synced ? 'success' : ''],
   }[status];
   const done = `${count(progress.processed)} of ${count(progress.total)}`;
   const facts = [
@@ -218,12 +219,12 @@ function KindSync({ entity, label, hint, app, isNext, options, canStart, status,
     progress.failed > 0 && `${count(progress.failed)} failed`,
     activeSync.since && `created on or after ${formatDate(activeSync.since)}`,
   ].filter(Boolean).join(' · ');
-  // For screen readers: every quarter of the way, not every page. An error says itself.
+  // For screen readers: every quarter of the way, not every page. The error itself is an alert.
   const announcement = {
     idle: '',
     running: percent < 25 ? `Syncing ${unit}` : `${label}: ${Math.floor(percent / 25) * 25}% done`,
     stopped: `${label} sync stopped, ${done} done`,
-    failed: '',
+    failed: `${label} sync failed${canResume ? `, ${done} done` : ''}`,
     complete: `${label}: ${statusText}, ${facts}`,
   }[status];
 
@@ -236,7 +237,8 @@ function KindSync({ entity, label, hint, app, isNext, options, canStart, status,
         </div>
         <p>{hint}</p>
       </div>
-      <div className="actions">
+      {/* the second press of a double-click isn't for the button that has come under it */}
+      <div className="actions" onClickCapture={(event) => { if (event.detail > 1) event.stopPropagation(); }}>
         {canResume && <button
           type="button"
           disabled={!canStart}
@@ -254,13 +256,9 @@ function KindSync({ entity, label, hint, app, isNext, options, canStart, status,
           className={isNext && !running ? 'primary' : undefined}
           disabled={!running && !canResume && !canStart}
           aria-disabled={running && stopping}
-          // nor is Enter held down on it
+          // Enter held down presses it once
           onKeyDown={(event) => { if (event.repeat) event.preventDefault(); }}
-          onClick={({ detail }) => {
-            if (!running) return canResume ? resume() : start();
-            // the second press of a double-click on Sync isn't for Stop
-            if (detail < 2) stop();
-          }}
+          onClick={running ? stop : canResume ? resume : start}
         >
           {running ? (stopping ? 'Stopping…' : 'Stop') : startLabel}
         </button>
@@ -312,8 +310,9 @@ function statusLabel(status: Status, { synced, total }: Progress, isPartly: bool
     case 'stopped': return 'Stopped';
     case 'failed': return 'Failed';
     case 'complete':
-      if (isPartly) return synced ? 'Synced with errors' : 'Nothing synced';
-      return total ? 'Synced' : 'Nothing to sync';
+      if (!total) return 'Nothing to sync';
+      if (!synced) return 'Nothing synced';
+      return isPartly ? 'Synced with errors' : 'Synced';
     default: return '';
   }
 }
