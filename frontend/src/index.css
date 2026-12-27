@@ -43,7 +43,7 @@ button.primary {
   background: var(--swell-dashboard-accent-fill, var(--swell-dashboard-accent));
   border-color: transparent;
 }
-button.primary:hover { background: var(--swell-dashboard-accent-fill-hover, var(--swell-dashboard-accent-strong)); }
+button.primary:hover { background: var(--swell-dashboard-accent-fill-hover, color-mix(in srgb, var(--swell-dashboard-accent), #000 10%)); }
 button:is(:disabled, [aria-disabled='true']) { opacity: 0.4; cursor: default; }
 
 .label { color: var(--swell-dashboard-text-secondary); font-size: 12.5px; font-weight: 500; }
