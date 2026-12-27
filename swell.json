@@ -16,28 +16,28 @@
 	},
 	"images": [
 		{
+			"id": "cover",
+			"title": "Algolia for Swell",
+			"description": "Your Swell products in an Algolia index, updated as your catalog changes.",
+			"image_src": "assets/images/1-cover.png"
+		},
+		{
+			"id": "how-it-works",
+			"title": "Your catalog, kept current in Algolia",
+			"description": "Create, edit, deactivate or delete a product in Swell, and your Algolia index is updated to match.",
+			"image_src": "assets/images/2-how-it-works.png"
+		},
+		{
 			"id": "catalog-sync",
-			"title": "Your catalog in Algolia",
-			"description": "Push every active product to your Algolia index from Products → Algolia sync and follow the progress.",
-			"image_src": "assets/images/1-catalog-sync.png"
+			"title": "Your whole catalog, or what's new",
+			"description": "Send every active product, or only those created since a date, and follow the progress.",
+			"image_src": "assets/images/3-catalog-sync.png"
 		},
 		{
-			"id": "automatic-updates",
-			"title": "Product changes sync on their own",
-			"description": "Create, edit, deactivate or delete a product in Swell, and Algolia is updated within moments.",
-			"image_src": "assets/images/2-automatic-updates.png"
-		},
-		{
-			"id": "sync-options",
-			"title": "Sync everything or just what's new",
-			"description": "Sync all products or only those created since a date. Stop at any time and resume from the next page.",
-			"image_src": "assets/images/3-sync-options.png"
-		},
-		{
-			"id": "setup",
-			"title": "Connected in a few minutes",
-			"description": "Paste your Algolia Application ID and Admin API Key and choose the index. Automatic updates are on by default.",
-			"image_src": "assets/images/4-setup.png"
+			"id": "settings",
+			"title": "Connect your index once",
+			"description": "Paste your Algolia Application ID and Admin API Key and name the index. Product changes then sync on their own.",
+			"image_src": "assets/images/4-settings.png"
 		}
 	]
 }
