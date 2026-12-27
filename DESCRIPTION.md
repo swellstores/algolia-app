@@ -9,4 +9,4 @@ Connect your Algolia account, then send your catalog to Algolia from a page in y
 
 **Replaces the built-in integration.** If your store uses Swell's built-in Algolia integration, switch to this app rather than running both, so products aren't sent to Algolia twice.
 
-Setup takes a few minutes. Copy your Application ID and Admin API Key from Algolia → Settings → API Keys, paste them into the app settings and choose an index name (`products` by default). Then open Products → Algolia sync and click Start sync. Keep the page open until it shows Complete.
+Setup takes a few minutes. Copy your Application ID and Admin API Key from Algolia → Settings → API Keys, paste them into the app settings and choose an index name (`products` by default). Then open Products → Algolia sync and click Sync products. Keep the page open until it shows Synced.

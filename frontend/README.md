@@ -2,7 +2,9 @@
 
 The managed frontend of the Algolia Swell app: the **Products → Algolia sync** page in the Swell dashboard. See the [app README](../README.md) for features, settings, setup and limits.
 
-- `src/ProductSync.tsx`: the sync page. Lets the merchant sync all products or only those created on or after a date, calls the Worker page by page, shows progress, supports stop and resume, and shows error details.
+- `src/App.tsx`: what the sync page syncs, in this app's words, and the page sizes.
+- `src/Sync.tsx`: the sync page, the same file as in the Cropster and Omnisend apps. Lets the merchant sync all products or only those created on or after a date, calls the Worker page by page, shows progress, supports stop and resume, and shows error details.
+- `src/index.css`, `public/dashboard-theme.js`: the Swell dashboard's look, and its theme: light or dark, its colors, corners and fonts.
 - `worker/index.ts`: routes `/app-api/*` requests; everything else is served from the built assets.
 - `worker/swell-server.ts`: `POST /app-api/admin/sync` validates the staff session and same-origin JSON request, then syncs one page with `syncProductsPage` from `../functions/lib/algolia.ts`. `GET /app-api/context` returns public store context.
 

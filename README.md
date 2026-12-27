@@ -30,10 +30,10 @@ Algolia for Swell copies your products into [Algolia](https://www.algolia.com), 
 
 **What it does.** Pushes products to Algolia on demand, page by page:
 
-- **Products to sync:** **All products**, or **Products created on or after** a date. The date is the start of that day in the merchant's time zone, compared with the product's `date_created`.
-- **Page size:** 10, 100 (default), 200, 500 or 1000 products per request. 1000 is the Swell API maximum.
+- **What to sync:** **Everything**, or only what was **Created since a date**. The date is the start of that day in the merchant's time zone, compared with the product's `date_created`.
+- **Records per request:** 10, 100 (default), 200, 500 or 1000 products. 1000 is the Swell API maximum.
 - Products are pushed oldest first. The page shows a progress bar, how many products were processed and how many were sent to Algolia.
-- **Stop** finishes the page in flight, then stops. **Resume from page N** continues a stopped or failed sync with the same filter and page size. The form is locked while a sync runs.
+- **Stop** finishes the page in flight, then stops. **Resume** continues a stopped or failed sync from the next page, with the same filter and page size; **Start over** begins again with the options picked now. The form is locked while a sync runs.
 - The first page checks that the Algolia credentials work before anything is pushed.
 - If a request fails, the page shows the error and an **Error details** block: the failing step (`sync`, `swell api`, `algolia` or `validate admin session`), HTTP status and upstream response, with credentials removed.
 
@@ -48,7 +48,7 @@ Algolia for Swell copies your products into [Algolia](https://www.algolia.com), 
 **Implemented by.**
 - Content view `content/syncs.json`: a list view with `nav: { parent: "products", label: "Algolia sync", link: "frontend:///" }`, which adds the sidebar entry and opens the app frontend.
 - Data model `models/syncs.json`: an empty placeholder collection. It stores no records; the dashboard only shows a content view's sidebar entry when a model exists for its collection.
-- Frontend page `frontend/src/ProductSync.tsx`.
+- Frontend page `frontend/src/Sync.tsx`, with this app's words and page sizes in `frontend/src/App.tsx`.
 - Frontend Worker endpoint `POST /app-api/admin/sync` in `frontend/worker/swell-server.ts`. It checks the staff session and runs `syncProductsPage` from `functions/lib/algolia.ts` for one page per request. See [How the product sync works](#how-the-product-sync-works).
 - Function `functions/sync-products.ts`: a private `POST` route that syncs one page with the same code, for the CLI and automation. The sync page does not use it.
 
@@ -90,7 +90,7 @@ The app has no webhooks and no notifications.
 
 1. Install **Algolia** from **Apps** in the Swell dashboard. While the app is in development, `swell app push` installs it in the test environment of the store the CLI is using.
 2. Open **Apps → Algolia → Settings**, fill in the settings below and click **Save settings**.
-3. Open **Products → Algolia sync**, choose **All products** and click **Start sync**. Keep the page open until it shows **Complete**.
+3. Open **Products → Algolia sync**, keep **Everything** and click **Sync products**. Keep the page open until it shows **Synced**.
 
 | Setting | ID | Default | What it does |
 |---|---|---|---|
@@ -104,9 +104,9 @@ Credentials and options live only in settings, never in code.
 ## Day-to-day use
 
 - **Nothing to do for normal changes.** With **Sync product changes** on, products you add, edit, deactivate or delete are updated in Algolia within moments.
-- **After bulk changes** (an import, or edits made while **Sync product changes** was off), open **Products → Algolia sync** and run a sync. To refresh only recent products, choose **Products created on or after** and a date.
-- **Large catalogs:** a larger page size (500 or 1000) needs fewer requests. If a page fails, for example because records are large, start a new sync with a smaller page size.
-- **If a sync stops or fails,** read the error details, fix the cause (usually the settings), and click **Resume from page N**.
+- **After bulk changes** (an import, or edits made while **Sync product changes** was off), open **Products → Algolia sync** and run a sync. To refresh only recent products, choose **Created since a date**.
+- **Large catalogs:** more records per request (500 or 1000) needs fewer requests. If a page fails, for example because records are large, start over with fewer records per request.
+- **If a sync stops or fails,** read the error details, fix the cause (usually the settings), and click **Resume**.
 - **Changed index or credentials?** Save the new settings and run a full sync so the new index has every product.
 
 ## Limits and known issues
@@ -158,7 +158,8 @@ functions/
 models/syncs.json          Empty placeholder model behind the sidebar entry
 content/syncs.json         Sidebar entry Products → Algolia sync, opens the frontend
 frontend/                  Managed frontend (see frontend/README.md)
-  src/ProductSync.tsx      Sync page
+  src/App.tsx              Sync page: this app's words and page sizes
+  src/Sync.tsx             Sync page, the same in the Cropster and Omnisend apps
   worker/swell-server.ts   Worker endpoint POST /app-api/admin/sync
 test/
   unit/                    Unit tests with mocked Swell and Algolia
@@ -219,7 +220,7 @@ On a local Swell platform (for example `dev3.swell.test`), the app frontend load
 ### Notes
 
 - Keep `frontend/dist/`, `frontend/.wrangler/` and `*.tsbuildinfo` out of git: builds write local absolute paths into them. `swell app push` skips them and rebuilds the frontend.
-- The allowed page sizes are `PAGE_SIZES` and `DEFAULT_PAGE_SIZE` in `functions/lib/algolia.ts`. Keep the copy in `frontend/src/ProductSync.tsx` in step; the server rejects other values.
+- The allowed page sizes are `PAGE_SIZES` and `DEFAULT_PAGE_SIZE` in `functions/lib/algolia.ts`. Keep the copy in `frontend/src/App.tsx` in step; the server rejects other values.
 
 ## License
 

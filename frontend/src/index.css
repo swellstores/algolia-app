@@ -1,113 +1,117 @@
-/* The Swell dashboard's look, light and dark (main.tsx sets data-theme) */
-:root {
-  color-scheme: light;
-  --canvas: #f5f6f8;
-  --surface: #ffffff;
-  --raised: #f2f4f7;
-  --line: #e4e7ec;
-  --line-strong: #d3d8e1;
-  --text: #0e1117;
-  --text-2: #444b59;
-  --muted: #6a7282;
-  --accent: #3a66f5;
-  --accent-strong: #2c55e0;
-  --accent-soft: rgba(58, 102, 245, 0.08);
-  --accent-line: rgba(58, 102, 245, 0.35);
-  --ok: #12945e;
-  --ok-soft: rgba(18, 148, 94, 0.1);
-  --danger: #d7373d;
-  --danger-soft: rgba(215, 55, 61, 0.08);
-  --neutral-soft: rgba(106, 114, 130, 0.12);
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a7282' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-}
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --canvas: #0a0b0e;
-  --surface: #131417;
-  --raised: #1c1e21;
-  --line: #2a2c32;
-  --line-strong: #3a3d45;
-  --text: #e8eaef;
-  --text-2: #b0b5c0;
-  --muted: #979ca8;
-  --accent: #5b8cff;
-  --accent-strong: #7ba3ff;
-  --accent-soft: rgba(91, 140, 255, 0.12);
-  --accent-line: rgba(91, 140, 255, 0.38);
-  --ok: #3ecf8e;
-  --ok-soft: rgba(62, 207, 142, 0.13);
-  --danger: #f2555a;
-  --danger-soft: rgba(242, 85, 90, 0.12);
-  --neutral-soft: rgba(151, 156, 168, 0.16);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b0b5c0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-}
-
+/* The Swell dashboard's look for plain elements. The --swell-dashboard-* variables are its theme:
+   /.swell/ui/v1/dashboard.css has the standard one, and public/dashboard-theme.js sets the one it shows.
+   This file is the same in Swell's Algolia, Cropster, Omnisend and Restore orders apps. */
+:root { color-scheme: light dark; }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  font: 14px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  color: var(--text);
-  background: var(--canvas);
+  font: 13px/1.5 var(--swell-dashboard-font);
+  color: var(--swell-dashboard-text);
+  background: var(--swell-dashboard-canvas);
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, p { margin: 0; }
-a { color: var(--accent); }
-:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin: 0 auto; padding: 24px 28px 64px; }
+h1, h2, p, dl, dd, fieldset { margin: 0; }
+h1 { font-size: 21px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+h1 + p { margin-top: 4px; color: var(--swell-dashboard-text-secondary); }
+:focus-visible { outline: 2px solid var(--swell-dashboard-accent); outline-offset: 2px; }
+
+.card {
+  background: var(--swell-dashboard-surface);
+  border: 1px solid var(--swell-dashboard-border);
+  border-radius: var(--swell-dashboard-radius-lg);
+}
 
 button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   height: 32px;
   padding: 0 12px;
   font: inherit;
-  font-size: 13px;
   font-weight: 500;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  box-shadow: var(--shadow);
-  cursor: pointer;
   white-space: nowrap;
+  color: var(--swell-dashboard-text);
+  background: var(--swell-dashboard-raised);
+  border: 1px solid var(--swell-dashboard-border-strong);
+  border-radius: var(--swell-dashboard-radius);
+  cursor: pointer;
 }
-button:hover:not(:disabled) { background: var(--raised); }
-button.primary { color: #fff; background: var(--accent); border-color: var(--accent); }
-button.primary:hover:not(:disabled) { background: var(--accent-strong); border-color: var(--accent-strong); }
-button:disabled { cursor: default; opacity: 0.5; }
+button:hover { background: color-mix(in srgb, var(--swell-dashboard-raised), var(--swell-dashboard-text) 5%); }
+button.primary {
+  color: var(--swell-dashboard-accent-ink);
+  background: var(--swell-dashboard-accent-fill, var(--swell-dashboard-accent));
+  border-color: transparent;
+}
+button.primary:hover { background: var(--swell-dashboard-accent-fill-hover, var(--swell-dashboard-accent-strong)); }
+button:is(:disabled, [aria-disabled='true']) { opacity: 0.4; cursor: default; }
 
-input[type='date'],
-select {
-  height: 32px;
+.label { color: var(--swell-dashboard-text-secondary); font-size: 12.5px; font-weight: 500; }
+input[type='date'], select {
+  height: 34px;
   padding: 0 10px;
   font: inherit;
-  font-size: 13px;
-  color: var(--text);
-  background-color: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  color: var(--swell-dashboard-text);
+  background: var(--swell-dashboard-field);
+  border: 1px solid var(--swell-dashboard-border-strong);
+  border-radius: var(--swell-dashboard-radius);
 }
-select {
-  appearance: none;
-  padding-right: 32px;
-  background-image: var(--chevron);
-  background-repeat: no-repeat;
-  background-position: right 10px center;
-  background-size: 14px;
-  cursor: pointer;
+input[type='date']:focus, select:focus {
+  outline: none;
+  border-color: var(--swell-dashboard-accent);
+  box-shadow: 0 0 0 3px var(--swell-dashboard-accent-soft);
 }
-input[type='date']:focus,
-select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-input:disabled,
-select:disabled { opacity: 0.6; cursor: default; }
-input[type='radio'] { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+:is(input, select):disabled { opacity: 0.6; }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
+/* What a status says keeps its color, dark or light enough to read on its tint */
+.badge {
+  --tone: var(--swell-dashboard-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  font-weight: 500;
   white-space: nowrap;
+  color: color-mix(in srgb, var(--tone) 75%, var(--swell-dashboard-text));
+  background: var(--swell-dashboard-raised);
+  border: 1px solid var(--swell-dashboard-border);
+  border-radius: 999px;
+}
+.badge.accent { --tone: var(--swell-dashboard-accent); background: var(--swell-dashboard-accent-soft); border-color: transparent; }
+.badge.success { --tone: var(--swell-dashboard-success); background: var(--swell-dashboard-success-soft); border-color: transparent; }
+.badge.warning { --tone: var(--swell-dashboard-warning); background: var(--swell-dashboard-warning-soft); border-color: transparent; }
+.badge.danger { --tone: var(--swell-dashboard-danger); background: var(--swell-dashboard-danger-soft); border-color: transparent; }
+
+.bar { height: 6px; overflow: hidden; background: var(--swell-dashboard-raised); border-radius: 999px; }
+.bar span { display: block; height: 100%; background: var(--swell-dashboard-accent); border-radius: inherit; transition: width 0.3s ease; }
+
+.notice {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  overflow-wrap: anywhere;
+  background: var(--swell-dashboard-raised);
+  border: 1px solid var(--swell-dashboard-border-strong);
+  border-radius: var(--swell-dashboard-radius-lg);
+}
+.notice.warning { background: var(--swell-dashboard-warning-soft); border-color: color-mix(in srgb, var(--swell-dashboard-warning) 35%, transparent); }
+.notice.danger { background: var(--swell-dashboard-danger-soft); border-color: color-mix(in srgb, var(--swell-dashboard-danger) 35%, transparent); }
+summary { width: max-content; max-width: 100%; color: var(--swell-dashboard-text-secondary); font-weight: 500; cursor: pointer; }
+pre {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font: 12px/1.55 var(--swell-dashboard-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--swell-dashboard-field);
+  border: 1px solid var(--swell-dashboard-border);
+  border-radius: var(--swell-dashboard-radius);
+}
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  main { padding: 16px 16px 48px; }
 }
